@@ -2,30 +2,43 @@
    Le mie Monete - foglio di stile unico per tutte le pagine
    ========================================================== */
 
-/* --- Colori usati in tutto il sito --- */
+/* --- Colori e misure usati in tutto il sito --- */
 :root {
     --testo: #ffffff;
-    --testo-tenue: #c8c8c8;
-    --linea: #555555;
-    --accento: #e0c068;   /* oro tenue, per il focus da tastiera */
+    --testo-tenue: #c8c8c8;     /* contrasto 11:1 sullo sfondo scuro */
+    --linea: #4a4a4a;
+    --accento: #e0c068;         /* oro tenue: focus, titoli dei tagli, bordi attivi */
+    --accento-tenue: rgba(224, 192, 104, 0.35);
+    --scheda: rgba(20, 20, 20, 0.72);
+    --scheda-bordo: rgba(255, 255, 255, 0.09);
+    --raggio: 14px;
+    --ombra: 0 6px 18px rgba(0, 0, 0, 0.55);
+    --durata: 0.2s;
+    --caratteri: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
 * {
     box-sizing: border-box;
 }
 
-body {
+html {
     /* Immagine di sfondo con un filtro scuro sopra */
     background-color: #111;
     background-image: linear-gradient(rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.9)), url('sfondo.jpg');
     background-size: cover;
     background-position: center;
     background-attachment: fixed; /* Lo sfondo resta fermo mentre scorri */
+}
+
+body {
     color: var(--testo);
-    font-family: Arial, sans-serif;
-    line-height: 1.4;
-    margin: 0;
-    padding: 20px;
+    font-family: var(--caratteri);
+    font-size: 16px;
+    line-height: 1.5;
+    margin: 0 auto;
+    max-width: 1200px;           /* Su schermi larghi il contenuto resta centrato e leggibile */
+    padding: 24px;
+    -webkit-tap-highlight-color: transparent;
 }
 
 /* Link bianchi senza sottolineatura; la sottolineatura appare al passaggio del mouse */
@@ -41,13 +54,15 @@ a:hover {
 /* Contorno ben visibile per chi naviga con la tastiera */
 a:focus-visible,
 .moneta:focus-visible {
-    outline: 2px solid var(--accento);
+    outline: 3px solid var(--accento);
     outline-offset: 4px;
-    border-radius: 4px;
+    border-radius: 6px;
 }
 
 h1 {
     margin: 10px 0 15px;
+    font-size: clamp(1.7em, 4vw, 2.3em);
+    letter-spacing: 0.01em;
 }
 
 hr {
@@ -71,7 +86,7 @@ hr {
 .percorso li + li::before {
     content: "›";
     margin: 0 8px;
-    color: var(--linea);
+    color: #777;
 }
 
 .percorso a {
@@ -79,11 +94,12 @@ hr {
     text-decoration: underline;
     text-decoration-color: var(--linea);
     text-underline-offset: 3px;
+    transition: color var(--durata);
 }
 
 .percorso a:hover {
     color: var(--testo);
-    text-decoration-color: var(--testo);
+    text-decoration-color: var(--accento);
 }
 
 .percorso [aria-current="page"] {
@@ -98,7 +114,7 @@ hr {
 .istruzioni {
     text-align: center;
     color: var(--testo-tenue);
-    margin: 20px 0 40px;
+    margin: 20px 0 36px;
 }
 
 /* --- Menu con foto circolari (nazioni, periodi, sovrani...) --- */
@@ -106,8 +122,8 @@ hr {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 40px;
-    margin: 40px auto;
+    gap: 32px 28px;
+    margin: 36px auto;
     max-width: 1100px;
 }
 
@@ -115,10 +131,17 @@ hr {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 15px; /* Spazio tra la foto e il nome */
+    gap: 12px; /* Spazio tra la foto e il nome */
     width: 160px;
+    padding: 8px 4px;
     text-align: center;
-    font-weight: bold;
+    font-weight: 600;
+    border-radius: var(--raggio);
+    touch-action: manipulation;
+}
+
+.menu-circolare a:hover {
+    text-decoration: none;
 }
 
 .icona-menu {
@@ -126,7 +149,8 @@ hr {
     height: 130px;
     border-radius: 50%;
     object-fit: cover; /* Ritaglia la foto a cerchio senza schiacciarla */
-    transition: transform 0.2s;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.12), var(--ombra);
+    transition: transform var(--durata) ease-out, box-shadow var(--durata) ease-out;
 }
 
 /* Ritratti dei sovrani: tiene il volto (in alto) dentro il cerchio */
@@ -134,36 +158,52 @@ hr {
     object-position: center 15%;
 }
 
-/* --- Home: scorciatoie verso i continenti --- */
+.menu-circolare a:hover .icona-menu,
+.menu-circolare a:focus-visible .icona-menu {
+    transform: scale(1.06);
+    box-shadow: 0 0 0 3px var(--accento), 0 10px 26px rgba(0, 0, 0, 0.7);
+}
+
+.menu-circolare a:focus-visible {
+    outline: none; /* L'anello dorato attorno alla foto fa già da focus */
+}
+
+/* --- Home: scorciatoie verso i continenti (pillole) --- */
 .continenti {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 10px 24px;
-    margin: -20px 0 20px;
+    gap: 10px;
+    margin: -16px 0 20px;
 }
 
 .continenti a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 18px;
     color: var(--testo-tenue);
-    text-decoration: underline;
-    text-decoration-color: var(--linea);
-    text-underline-offset: 3px;
+    border: 1px solid var(--scheda-bordo);
+    border-radius: 999px;
+    background: var(--scheda);
+    transition: color var(--durata), border-color var(--durata);
 }
 
 .continenti a:hover {
     color: var(--testo);
-}
-
-.menu-circolare a:hover .icona-menu,
-.menu-circolare a:focus-visible .icona-menu {
-    transform: scale(1.1);
+    border-color: var(--accento);
+    text-decoration: none;
 }
 
 /* --- Titoli dentro le pagine delle monete --- */
 
 /* Sezioni (es. "Monetazione in Lire", "Papa Pio IX") */
+h2,
 h3 {
     text-align: center;
+}
+
+h3 {
     font-size: 1.4em;
     margin: 40px 0 20px;
 }
@@ -171,13 +211,77 @@ h3 {
 /* Sezione separata dalla precedente con una linea */
 h3.separata {
     border-top: 1px solid var(--linea);
-    padding-top: 30px;
+    padding-top: 32px;
 }
 
 /* Nome del taglio sopra una fila di monete (es. "1 Lira") */
 .taglio {
     text-align: left;
     margin: 0 0 10px 10%;
+}
+
+/* --- Schede dei tagli (create da script.js) --- */
+.griglia-tagli {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 36px;
+}
+
+.blocco-taglio {
+    background: var(--scheda);
+    border: 1px solid var(--scheda-bordo);
+    border-radius: var(--raggio);
+    padding: 16px 20px 6px;
+    min-width: 240px;
+    max-width: 100%;
+}
+
+.blocco-taglio .taglio {
+    margin: 0 0 14px;
+    text-align: center;
+    color: var(--accento);
+    font-size: 1.05em;
+    letter-spacing: 0.03em;
+}
+
+.blocco-taglio .gruppo-monete {
+    gap: 24px;
+    margin-bottom: 0;
+}
+
+/* Pagine in cui ogni moneta ha il suo titolo: ogni moneta è una scheda */
+.gruppo-monete.gruppo-schede {
+    gap: 20px;
+    align-items: flex-start;
+    margin-bottom: 36px;
+}
+
+.gruppo-schede > .scheda-singola {
+    max-width: none;
+    min-width: 200px;
+    background: var(--scheda);
+    border: 1px solid var(--scheda-bordo);
+    border-radius: var(--raggio);
+    padding: 16px 20px 6px;
+}
+
+.gruppo-schede > .scheda-moneta {
+    margin: 0;
+    min-width: 200px;
+}
+
+.scheda-singola > h3,
+.scheda-singola > h4 {
+    margin: 0 0 14px;
+    padding: 0;
+    border: 0;
+    text-align: center;
+    color: var(--accento);
+    font-size: 1.05em;
+    letter-spacing: 0.03em;
 }
 
 /* --- Monete --- */
@@ -203,19 +307,37 @@ h3.separata {
     margin-top: 4px;
     font-weight: normal;
     font-size: 0.9em;
+    line-height: 1.35;
     color: var(--testo-tenue);
 }
 
 /* Moneta da sola (con titolo, foto e anno) */
 .scheda-moneta {
     text-align: center;
-    margin-bottom: 50px;
+    margin: 0 auto 50px;
+    padding: 20px 24px 8px;
+    max-width: 320px;
+    background: var(--scheda);
+    border: 1px solid var(--scheda-bordo);
+    border-radius: var(--raggio);
+}
+
+.griglia-tagli > .scheda-moneta {
+    margin: 0;
+    min-width: 240px;
+}
+
+.scheda-moneta h3 {
+    margin: 0 0 16px;
+    color: var(--accento);
+    font-size: 1.2em;
 }
 
 /* Anni sotto le monete */
 .gruppo-monete p,
 .scheda-moneta p {
-    font-weight: bold;
+    font-weight: 600;
+    margin: 12px 0 14px;
 }
 
 /* Foto della moneta: clic per vedere il retro */
@@ -227,6 +349,41 @@ h3.separata {
     object-fit: cover;
     border-radius: 50%;
     cursor: pointer;
+    box-shadow: var(--ombra);
+    touch-action: manipulation;
+    transition: transform 0.16s ease-in, box-shadow var(--durata) ease-out;
+}
+
+.moneta:hover {
+    box-shadow: 0 0 0 2px var(--accento-tenue), var(--ombra);
+}
+
+/* Mezzo giro della moneta mentre cambia faccia */
+.moneta.in-giro {
+    transform: scaleX(0);
+}
+
+/* Foto non ancora caricata: segnaposto, non cliccabile */
+.moneta.senza-foto {
+    cursor: default;
+    box-shadow: none;
+}
+
+.moneta.senza-foto:hover {
+    box-shadow: none;
+}
+
+/* Chi preferisce meno animazioni non vede movimenti */
+@media (prefers-reduced-motion: reduce) {
+    .icona-menu,
+    .moneta {
+        transition: none;
+    }
+
+    .menu-circolare a:hover .icona-menu,
+    .menu-circolare a:focus-visible .icona-menu {
+        transform: none;
+    }
 }
 
 /* --- Telefoni --- */
@@ -236,7 +393,7 @@ h3.separata {
     }
 
     .menu-circolare {
-        gap: 24px 16px;
+        gap: 20px 12px;
     }
 
     .menu-circolare a {
@@ -249,12 +406,34 @@ h3.separata {
     }
 
     .gruppo-monete {
-        gap: 15px;
+        gap: 16px;
+    }
+
+    .griglia-tagli {
+        gap: 14px;
+    }
+
+    /* Due schede per riga quando ci stanno, altrimenti a tutta larghezza */
+    .blocco-taglio,
+    .griglia-tagli > .scheda-moneta,
+    .gruppo-schede > .scheda-singola,
+    .gruppo-schede > .scheda-moneta {
+        min-width: 0;
+        flex: 1 1 140px;
+        padding: 14px 10px 4px;
+    }
+
+    .blocco-taglio.largo {
+        flex-basis: 100%;
     }
 
     .moneta {
-        width: 100px;
-        height: 100px;
+        width: 120px;
+        height: 120px;
+    }
+
+    .gruppo-monete > div {
+        max-width: 140px;
     }
 
     .taglio {
